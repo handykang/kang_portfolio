@@ -69,7 +69,7 @@ export function TiltCard({
       onMouseLeave={onLeave}
       style={{ transform, transformStyle: "preserve-3d" }}
       className={cn(
-        "relative overflow-hidden rounded-2xl will-change-transform",
+        "group/tilt relative overflow-hidden rounded-xl will-change-transform",
         className,
       )}
     >
@@ -78,7 +78,7 @@ export function TiltCard({
         <motion.div
           aria-hidden
           style={{ background: glareBg }}
-          className="pointer-events-none absolute inset-0 opacity-15"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-[0.06]"
         />
       ) : null}
     </motion.div>
