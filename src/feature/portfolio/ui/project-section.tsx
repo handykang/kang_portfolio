@@ -7,8 +7,16 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { StackChip } from "@/components/stack-chip";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -38,10 +46,18 @@ const itemVariants = {
   show: { opacity: 1, transition: { duration: 0.25 } },
 };
 
-function ProjectLink({ href, labels }: { href: string; labels: Labels }) {
+function ProjectLink({
+  href,
+  labels,
+  size = "sm",
+}: {
+  href: string;
+  labels: Labels;
+  size?: "xs" | "sm";
+}) {
   const isGithub = href.includes("github.com");
   return (
-    <Button asChild variant="outline" size="sm">
+    <Button asChild variant="outline" size={size} className="shrink-0">
       <Link href={href} target="_blank" rel="noreferrer">
         {isGithub ? <Github /> : <ExternalLink />}
         {isGithub ? labels.viewGithub : labels.viewSite}
@@ -59,72 +75,83 @@ type Labels = {
 
 function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
   return (
-    <Card className="h-full min-w-0 gap-3">
-      <CardHeader className="px-5 py-0">
-        <CardTitle className="text-lg leading-snug">{p.title}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex min-w-0 flex-1 flex-col gap-3 px-5">
-        <Dialog>
-          <DialogTrigger asChild>
-            <button
-              type="button"
-              title={labels.detailHint}
-              className="group relative block w-full overflow-hidden rounded-md border bg-white text-left transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <Image
-                unoptimized
-                src={p.poster}
-                alt={p.title}
-                width={640}
-                height={360}
-                className="aspect-video w-full object-cover object-top"
-              />
-              {p.recording && (
-                <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-foreground/80 px-2 py-1 text-[11px] text-background">
-                  <Play className="size-3" />
-                  {labels.viewDetail}
-                </span>
-              )}
-            </button>
-          </DialogTrigger>
-          <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-4xl">
-            <DialogHeader>
+    <Card className="group flex h-full min-w-0 flex-col gap-0 overflow-hidden py-0 transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 hover:shadow-[var(--shadow-card-hover)]">
+      <Dialog>
+        <DialogTrigger asChild>
+          <button
+            type="button"
+            title={labels.detailHint}
+            className="group/thumb relative block w-full cursor-pointer overflow-hidden border-b border-black/[0.06] bg-muted/30 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring dark:border-white/[0.08]"
+          >
+            <Image
+              unoptimized
+              src={p.poster}
+              alt={p.title}
+              width={640}
+              height={360}
+              className="aspect-video w-full object-cover object-top transition-transform duration-300 ease-out group-hover/thumb:scale-[1.03]"
+            />
+            {p.recording && (
+              <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                <Play className="size-2.5 translate-x-[0.5px] fill-current" />
+                {labels.viewDetail}
+              </span>
+            )}
+          </button>
+        </DialogTrigger>
+        <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-4xl">
+          <DialogHeader>
+            <div className="flex flex-wrap items-center gap-2 pr-8">
               <DialogTitle className="text-xl">{p.title}</DialogTitle>
-              <DialogDescription className="text-foreground/80">
-                {p.meta ? `${p.meta} — ${p.description}` : p.description}
-              </DialogDescription>
-            </DialogHeader>
-            <div className="overflow-hidden rounded-md border bg-white">
-              <Image
-                unoptimized
-                src={p.recording ?? p.poster}
-                alt={p.title}
-                width={1280}
-                height={720}
-                className="max-h-[70vh] w-full object-contain"
-              />
+              {p.meta && <Badge variant="secondary">{p.meta}</Badge>}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <StackChip stackList={p.stacks} max={10} className="min-w-0" />
-              {p.link && <ProjectLink href={p.link} labels={labels} />}
-            </div>
-          </DialogContent>
-        </Dialog>
+            <DialogDescription className="text-pretty text-foreground/80">
+              {p.description}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="overflow-hidden rounded-lg bg-muted/30 outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+            <Image
+              unoptimized
+              src={p.recording ?? p.poster}
+              alt={p.title}
+              width={1280}
+              height={720}
+              className="max-h-[70vh] w-full object-contain"
+            />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <StackChip stackList={p.stacks} max={12} className="min-w-0" />
+            {p.link && <ProjectLink href={p.link} labels={labels} size="sm" />}
+          </div>
+        </DialogContent>
+      </Dialog>
 
+      <CardHeader className="gap-0.5 px-3.5 pt-3 pb-0">
+        <CardTitle className="truncate text-sm font-semibold leading-snug tracking-tight">
+          {p.title}
+        </CardTitle>
         {p.meta && (
-          <p className="m-0 text-xs font-medium text-muted-foreground">
+          <CardDescription className="truncate text-[11px] font-medium">
             {p.meta}
-          </p>
+          </CardDescription>
         )}
-        <p className="m-0 text-sm leading-relaxed text-foreground/85">
+      </CardHeader>
+
+      <CardContent className="flex-1 px-3.5 pt-1.5 pb-3">
+        <p className="m-0 line-clamp-2 text-pretty text-xs leading-relaxed text-muted-foreground">
           {p.description}
         </p>
-
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
-          <StackChip stackList={p.stacks} max={8} className="min-w-0" />
-          {p.link && <ProjectLink href={p.link} labels={labels} />}
-        </div>
       </CardContent>
+
+      <CardFooter className="mt-auto min-h-[42px] items-center justify-between gap-2 border-t border-border/50 px-3.5 py-2">
+        <StackChip
+          stackList={p.stacks}
+          variant="compact"
+          max={p.link ? 4 : 6}
+          className="min-w-0"
+        />
+        {p.link && <ProjectLink href={p.link} labels={labels} size="xs" />}
+      </CardFooter>
     </Card>
   );
 }
@@ -259,14 +286,16 @@ export default function ProjectSection() {
 
   return (
     <SectionLayout id="Project" title="Project" description={t("subtitle")}>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {projects.map((p) => (
-          <motion.div key={p.id} variants={itemVariants} className="min-w-0">
-            <TiltCard max={6} className="h-full rounded-xl">
-              <ProjectCard p={p} labels={labels} />
-            </TiltCard>
-          </motion.div>
-        ))}
+      <div className="@container">
+        <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4">
+          {projects.map((p) => (
+            <motion.div key={p.id} variants={itemVariants} className="min-w-0">
+              <TiltCard max={3} className="h-full rounded-xl">
+                <ProjectCard p={p} labels={labels} />
+              </TiltCard>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </SectionLayout>
   );
