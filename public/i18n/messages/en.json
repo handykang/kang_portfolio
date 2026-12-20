@@ -111,32 +111,39 @@
     "detailHint": "Click to watch the screen recording at full size.",
     "handy-writer": {
       "name": "Handy Writer",
-      "description": "Local-first desktop writing app. Notes are plain Markdown that work with Obsidian and git, with wikilinks, a graph view, and AI proofreading/drafting."
+      "description": "Local-first desktop writing app. Notes are plain Markdown that work with Obsidian and git, with wikilinks, a graph view, and AI proofreading/drafting.",
+      "philosophy": "Local-First Ownership"
     },
     "handy-tracer": {
       "name": "Handy Tracer",
       "description": "Mobile app that auto-clips swings from long golf practice videos and draws the ball flight like a shot tracer. All analysis runs on-device.",
-      "meta": "Solo project · In progress"
+      "meta": "Solo project · In progress",
+      "philosophy": "Zero-Upload On-Device AI"
     },
     "portfolio-site": {
       "name": "Personal Portfolio Site",
-      "description": "Next.js + shadcn/ui based multilingual portfolio site."
+      "description": "A multilingual portfolio designed as a living archive of shipped products and engineering logs.",
+      "philosophy": "Proof by Shipped Products"
     },
     "chulgang25": {
       "name": "ChulgangEO",
-      "description": "Platform connecting organizations with on-site workshop providers."
+      "description": "Platform connecting organizations with on-site workshop providers.",
+      "philosophy": "Zero-Friction Matching"
     },
     "travel-erp": {
       "name": "Travel Agency ERP+CRM",
-      "description": "Web migration of MS Access based system + Reservation site support"
+      "description": "Web migration of MS Access based system + Reservation site support",
+      "philosophy": "Field-First Modernization"
     },
     "golf-lesson-platform": {
       "name": "Golf Lesson Platform",
-      "description": "Golf lesson service and membership management platform."
+      "description": "Golf lesson service and membership management platform.",
+      "philosophy": "Continuous Coaching"
     },
     "dr-folio": {
       "name": "Financial Platform",
-      "description": "Financial engineering model + AI to create the best portfolio creation and recommendation"
+      "description": "Financial engineering model + AI to create the best portfolio creation and recommendation",
+      "philosophy": "Accessible Quant AI"
     }
   },
   "Activity": {

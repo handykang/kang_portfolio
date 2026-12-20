@@ -25,19 +25,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import SectionLayout from "./section-layout";
 
 export type ProjectItem = {
   id: string;
   title: string;
   description: string;
+  /** 서비스 핵심 철학 (카드 하단 단일 배지) */
+  philosophy: string;
   /** 기간 · 역할 · 상태 같은 한 줄 요약 (선택) */
   meta?: string;
   /** 정지 썸네일 (가볍게, 항상 보임) */
   poster: string;
   /** 화면 녹화 GIF (클릭했을 때만 로드) */
   recording?: string;
-  stacks: string[]; // can be many, UI shows top 8
+  stacks: string[]; // shown inside detail dialog
   link?: string;
 };
 
@@ -45,6 +48,49 @@ const itemVariants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.25 } },
 };
+
+function PhilosophyBadge({
+  text,
+  inline = false,
+  className,
+}: {
+  text: string;
+  inline?: boolean;
+  className?: string;
+}) {
+  const [keyword, detail] = text.split(" · ");
+  return (
+    <span
+      title={text}
+      className={cn(
+        "inline-flex min-w-0 max-w-full rounded-md border border-border/70 bg-muted/50 px-2 py-1 text-[11px] leading-[1.35] break-keep text-muted-foreground",
+        detail && !inline
+          ? "flex-wrap items-baseline gap-x-1 @lg:flex-col @lg:items-start @lg:gap-y-0.5"
+          : "flex-wrap items-baseline gap-x-1",
+        className,
+      )}
+    >
+      {detail ? (
+        <>
+          <span className="font-semibold text-foreground/85">{keyword}</span>
+          <span
+            aria-hidden="true"
+            className={cn("text-muted-foreground/60", !inline && "@lg:hidden")}
+          >
+            ·
+          </span>
+          <span
+            className={cn(!inline && "@lg:text-[10.5px] @lg:leading-tight")}
+          >
+            {detail}
+          </span>
+        </>
+      ) : (
+        <span className="font-medium text-foreground/85">{text}</span>
+      )}
+    </span>
+  );
+}
 
 function ProjectLink({
   href,
@@ -57,7 +103,16 @@ function ProjectLink({
 }) {
   const isGithub = href.includes("github.com");
   return (
-    <Button asChild variant="outline" size={size} className="shrink-0">
+    <Button
+      asChild
+      variant="outline"
+      size={size}
+      className={cn(
+        "shrink-0",
+        size === "xs" &&
+          "h-6.5 gap-1 px-2 text-[11px] [&_svg:not([class*='size-'])]:size-3",
+      )}
+    >
       <Link href={href} target="_blank" rel="noreferrer">
         {isGithub ? <Github /> : <ExternalLink />}
         {isGithub ? labels.viewGithub : labels.viewSite}
@@ -108,6 +163,11 @@ function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
             <DialogDescription className="text-pretty text-foreground/80">
               {p.description}
             </DialogDescription>
+            <PhilosophyBadge
+              text={p.philosophy}
+              inline
+              className="mt-1 w-fit"
+            />
           </DialogHeader>
           <div className="overflow-hidden rounded-lg bg-muted/30 outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
             <Image
@@ -126,7 +186,7 @@ function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
         </DialogContent>
       </Dialog>
 
-      <CardHeader className="gap-0.5 px-3.5 pt-3 pb-0">
+      <CardHeader className="gap-0.5 px-3 pt-2.5 pb-0">
         <CardTitle className="truncate text-sm font-semibold leading-snug tracking-tight">
           {p.title}
         </CardTitle>
@@ -137,19 +197,14 @@ function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
         )}
       </CardHeader>
 
-      <CardContent className="flex-1 px-3.5 pt-1.5 pb-3">
+      <CardContent className="flex-1 px-3 pt-1.5 pb-2.5">
         <p className="m-0 line-clamp-2 text-pretty text-xs leading-relaxed text-muted-foreground">
           {p.description}
         </p>
       </CardContent>
 
-      <CardFooter className="mt-auto min-h-[42px] items-center justify-between gap-2 border-t border-border/50 px-3.5 py-2">
-        <StackChip
-          stackList={p.stacks}
-          variant="compact"
-          max={p.link ? 4 : 6}
-          className="min-w-0"
-        />
+      <CardFooter className="mt-auto min-h-[48px] items-center justify-between gap-2 border-t border-border/50 px-3 py-2">
+        <PhilosophyBadge text={p.philosophy} />
         {p.link && <ProjectLink href={p.link} labels={labels} size="xs" />}
       </CardFooter>
     </Card>
@@ -170,6 +225,7 @@ export default function ProjectSection() {
       id: "handy-writer",
       title: t("handy-writer.name"),
       description: t("handy-writer.description"),
+      philosophy: t("handy-writer.philosophy"),
       poster: "/images/project/handy-writer.webp",
       link: "https://github.com/handykang/handy-writer",
       stacks: [
@@ -185,6 +241,7 @@ export default function ProjectSection() {
       id: "handy-tracer",
       title: t("handy-tracer.name"),
       description: t("handy-tracer.description"),
+      philosophy: t("handy-tracer.philosophy"),
       meta: t("handy-tracer.meta"),
       poster: "/images/project/handy-tracer.webp",
       stacks: [
@@ -200,6 +257,7 @@ export default function ProjectSection() {
       id: "portfolio-site",
       title: t("portfolio-site.name"),
       description: t("portfolio-site.description"),
+      philosophy: t("portfolio-site.philosophy"),
       poster: "/images/project/portfolio-site.webp",
       recording: "/images/project/포트폴리오_웹.gif",
       link: "https://github.com/handykang/kang_portfolio",
@@ -216,6 +274,7 @@ export default function ProjectSection() {
       id: "chulgang25",
       title: t("chulgang25.name"),
       description: t("chulgang25.description"),
+      philosophy: t("chulgang25.philosophy"),
       poster: "/images/project/chulgang25.webp",
       recording: "/images/project/출강이오.gif",
       link: "https://www.chulgang25.com/",
@@ -232,6 +291,7 @@ export default function ProjectSection() {
       id: "travel-erp",
       title: t("travel-erp.name"),
       description: t("travel-erp.description"),
+      philosophy: t("travel-erp.philosophy"),
       poster: "/images/project/travel-erp.webp",
       recording: "/images/project/그린빈즈_31.gif",
       stacks: [
@@ -251,6 +311,7 @@ export default function ProjectSection() {
       id: "golf-lesson-platform",
       title: t("golf-lesson-platform.name"),
       description: t("golf-lesson-platform.description"),
+      philosophy: t("golf-lesson-platform.philosophy"),
       poster: "/images/project/golf-lesson-platform.webp",
       recording: "/images/project/라운드인_앱.gif",
       stacks: [
@@ -268,6 +329,7 @@ export default function ProjectSection() {
       id: "dr-folio",
       title: t("dr-folio.name"),
       description: t("dr-folio.description"),
+      philosophy: t("dr-folio.philosophy"),
       poster: "/images/project/dr-folio.webp",
       recording: "/images/project/티맥스_웹.gif",
       stacks: [
@@ -287,7 +349,7 @@ export default function ProjectSection() {
   return (
     <SectionLayout id="Project" title="Project" description={t("subtitle")}>
       <div className="@container">
-        <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 @6xl:grid-cols-5">
           {projects.map((p) => (
             <motion.div key={p.id} variants={itemVariants} className="min-w-0">
               <TiltCard max={3} className="h-full rounded-xl">
