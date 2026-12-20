@@ -40,7 +40,7 @@ export type ProjectItem = {
   poster: string;
   /** 화면 녹화 GIF (클릭했을 때만 로드) */
   recording?: string;
-  stacks: string[]; // shown inside detail dialog
+  stacks?: string[]; // shown inside detail dialog
   link?: string;
 };
 
@@ -63,30 +63,28 @@ function PhilosophyBadge({
     <span
       title={text}
       className={cn(
-        "inline-flex min-w-0 max-w-full rounded-md border border-border/70 bg-muted/50 px-2 py-1 text-[11px] leading-[1.35] break-keep text-muted-foreground",
-        detail && !inline
-          ? "flex-wrap items-baseline gap-x-1 @lg:flex-col @lg:items-start @lg:gap-y-0.5"
-          : "flex-wrap items-baseline gap-x-1",
+        "inline-flex min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-md border border-border/70 bg-muted/50 px-1.5 py-0.5 leading-5 text-muted-foreground",
+        inline ? "px-2 text-xs" : "text-[10px] tracking-[-0.02em]",
         className,
       )}
     >
       {detail ? (
         <>
-          <span className="font-semibold text-foreground/85">{keyword}</span>
+          <span className="shrink-0 font-semibold text-foreground/85">
+            {keyword}
+          </span>
           <span
             aria-hidden="true"
-            className={cn("text-muted-foreground/60", !inline && "@lg:hidden")}
+            className="shrink-0 text-muted-foreground/60"
           >
             ·
           </span>
-          <span
-            className={cn(!inline && "@lg:text-[10.5px] @lg:leading-tight")}
-          >
-            {detail}
-          </span>
+          <span className="min-w-0 truncate">{detail}</span>
         </>
       ) : (
-        <span className="font-medium text-foreground/85">{text}</span>
+        <span className="min-w-0 truncate font-medium text-foreground/85">
+          {text}
+        </span>
       )}
     </span>
   );
@@ -96,12 +94,42 @@ function ProjectLink({
   href,
   labels,
   size = "sm",
+  iconOnly = false,
+  className,
 }: {
   href: string;
   labels: Labels;
   size?: "xs" | "sm";
+  iconOnly?: boolean;
+  className?: string;
 }) {
   const isGithub = href.includes("github.com");
+  const label = isGithub ? labels.viewGithub : labels.viewSite;
+
+  if (iconOnly) {
+    return (
+      <Button
+        asChild
+        variant="outline"
+        size="icon-sm"
+        className={cn(
+          "size-6.5 shrink-0 text-muted-foreground hover:text-foreground [&_svg:not([class*='size-'])]:size-3.5",
+          className,
+        )}
+      >
+        <Link
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={label}
+          title={label}
+        >
+          {isGithub ? <Github /> : <ExternalLink />}
+        </Link>
+      </Button>
+    );
+  }
+
   return (
     <Button
       asChild
@@ -111,11 +139,12 @@ function ProjectLink({
         "shrink-0",
         size === "xs" &&
           "h-6.5 gap-1 px-2 text-[11px] [&_svg:not([class*='size-'])]:size-3",
+        className,
       )}
     >
       <Link href={href} target="_blank" rel="noreferrer">
         {isGithub ? <Github /> : <ExternalLink />}
-        {isGithub ? labels.viewGithub : labels.viewSite}
+        {label}
       </Link>
     </Button>
   );
@@ -180,8 +209,19 @@ function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <StackChip stackList={p.stacks} max={12} className="min-w-0" />
-            {p.link && <ProjectLink href={p.link} labels={labels} size="sm" />}
+            {p.stacks && p.stacks.length > 0 && (
+              <StackChip stackList={p.stacks} max={12} className="min-w-0" />
+            )}
+            {p.link && (
+              <ProjectLink
+                href={p.link}
+                labels={labels}
+                size="sm"
+                className={cn(
+                  (!p.stacks || p.stacks.length === 0) && "ml-auto",
+                )}
+              />
+            )}
           </div>
         </DialogContent>
       </Dialog>
@@ -203,9 +243,9 @@ function ProjectCard({ p, labels }: { p: ProjectItem; labels: Labels }) {
         </p>
       </CardContent>
 
-      <CardFooter className="mt-auto min-h-[48px] items-center justify-between gap-2 border-t border-border/50 px-3 py-2">
+      <CardFooter className="mt-auto min-h-[40px] items-center justify-between gap-1.5 border-t border-border/50 px-2.5 py-2">
         <PhilosophyBadge text={p.philosophy} />
-        {p.link && <ProjectLink href={p.link} labels={labels} size="xs" />}
+        {p.link && <ProjectLink href={p.link} labels={labels} iconOnly />}
       </CardFooter>
     </Card>
   );
@@ -221,6 +261,14 @@ export default function ProjectSection() {
   };
 
   const projects: ProjectItem[] = [
+    {
+      id: "photosorter",
+      title: t("photosorter.name"),
+      description: t("photosorter.description"),
+      philosophy: t("photosorter.philosophy"),
+      poster: "/images/project/photosorter.webp",
+      link: "https://photosorter.handykang.com",
+    },
     {
       id: "handy-writer",
       title: t("handy-writer.name"),
