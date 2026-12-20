@@ -35,15 +35,22 @@ export default function SectionLayout({
   return (
     <motion.section
       id={id}
-      className={cn("scroll-mt-14 space-y-8 pt-10 md:scroll-mt-0")}
+      className={cn("flex scroll-mt-14 flex-col gap-7 pt-10 md:scroll-mt-0")}
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: "some" }}
     >
-      <ScrollReveal className="container mx-auto space-y-2" amount={0.6}>
-        <h2 className="text-3xl font-bold">{title}</h2>
-        <p className="text-muted-foreground">{description}</p>
+      <ScrollReveal
+        className="container mx-auto flex flex-col gap-1.5"
+        amount={0.6}
+      >
+        <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
+          {title}
+        </h2>
+        <p className="text-pretty text-sm text-muted-foreground sm:text-base">
+          {description}
+        </p>
       </ScrollReveal>
       <motion.div
         variants={itemVariants}

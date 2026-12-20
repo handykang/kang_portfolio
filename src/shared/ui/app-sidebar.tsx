@@ -52,8 +52,8 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2 justify-evenly pt-2">
           <Image
-            className="rounded-xl"
-            src="/images/intro/logo.jpeg"
+            className="size-12 shrink-0 rounded-xl outline-1 -outline-offset-1 outline-black/10 dark:outline-white/15"
+            src="/icon-192.png"
             alt="Handy Kang"
             width={48}
             height={48}
