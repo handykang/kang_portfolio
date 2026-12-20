@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import SectionLayout from "./section-layout";
 
 const yearListVariants = {
@@ -263,47 +264,73 @@ export default function ExperienceSection() {
       title="Experience"
       description={t("subtitle")}
     >
-      <ol className="relative m-0 flex w-full list-none flex-col gap-12 p-0 pl-6 sm:pl-8 md:gap-14">
-        {/* 타임라인 세로선 (Career와 같은 축) */}
-        <span
-          aria-hidden="true"
-          className="absolute top-2 bottom-2 left-[5px] w-px bg-border sm:left-[7px]"
-        />
-        {DATA.map((year) => (
-          <motion.li
-            key={year.year}
-            aria-labelledby={`experience-year-${year.year}`}
-            className="relative space-y-4"
-            variants={yearListVariants}
-            initial={prefersReducedMotion ? false : "hidden"}
-            whileInView={prefersReducedMotion ? undefined : "show"}
-            viewport={{ once: true, amount: "some" }}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute top-[0.6rem] -left-6 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-border sm:-left-8"
-            />
-            <motion.h3
-              id={`experience-year-${year.year}`}
-              variants={blockVariants}
-              className="m-0 text-2xl font-bold tracking-tight tabular-nums"
+      <ol className="m-0 flex w-full list-none flex-col p-0">
+        {DATA.map((year, index) => {
+          const isLast = index === DATA.length - 1;
+          return (
+            <motion.li
+              key={year.year}
+              aria-labelledby={`experience-year-${year.year}`}
+              className="relative grid grid-cols-[20px_1fr] gap-x-4 sm:grid-cols-[24px_1fr] sm:gap-x-6"
+              variants={yearListVariants}
+              initial={prefersReducedMotion ? false : "hidden"}
+              whileInView={prefersReducedMotion ? undefined : "show"}
+              viewport={{ once: true, amount: "some" }}
             >
-              {year.year}
-            </motion.h3>
+              {/* 타임라인 축 (Career와 같은 2열 그리드 레일) */}
+              <div className="relative flex justify-center">
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-1/2 h-4 w-px -translate-x-1/2 bg-border"
+                  />
+                )}
+                {!isLast && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-4 bottom-0 left-1/2 w-px -translate-x-1/2 bg-border"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "relative z-10 mt-4 size-2.5 shrink-0 -translate-y-1/2 rounded-full",
+                    index === 0
+                      ? "bg-primary ring-4 ring-primary/20 outline-2 outline-background"
+                      : "border-2 border-primary/70 bg-background ring-4 ring-background",
+                  )}
+                />
+              </div>
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4">
-              {year.items.map((it) => (
-                <motion.div
-                  key={`${year.year}-${it.quarter}`}
+              <div
+                className={cn(
+                  "flex min-w-0 flex-col gap-4",
+                  !isLast && "pb-12 md:pb-14",
+                )}
+              >
+                <motion.h3
+                  id={`experience-year-${year.year}`}
                   variants={blockVariants}
-                  className="min-w-0"
+                  className="m-0 text-2xl font-bold leading-8 tracking-tight tabular-nums"
                 >
-                  <Item item={it} />
-                </motion.div>
-              ))}
-            </div>
-          </motion.li>
-        ))}
+                  {year.year}
+                </motion.h3>
+
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-4">
+                  {year.items.map((it) => (
+                    <motion.div
+                      key={`${year.year}-${it.quarter}`}
+                      variants={blockVariants}
+                      className="min-w-0"
+                    >
+                      <Item item={it} />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </motion.li>
+          );
+        })}
       </ol>
     </SectionLayout>
   );

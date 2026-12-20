@@ -1,10 +1,11 @@
 "use client";
-import { LinkIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import CompanyDetailInfoDialog from "./company-detail-info-dialog";
 import SectionLayout from "./section-layout";
 
@@ -15,6 +16,7 @@ type CareerItem = {
   description: string;
   links?: { title: string; href: string }[];
   thumbnail?: string;
+  logoClassName?: string;
   id: string;
 };
 
@@ -35,6 +37,7 @@ export default function CareerSection() {
       description: t("coupang-play.description"),
       links: [{ title: "Homepage", href: "https://www.coupangplay.com/" }],
       thumbnail: "/images/company/coupang-play.jpg",
+      logoClassName: "scale-110",
     },
     {
       id: "gaudiolab",
@@ -50,6 +53,7 @@ export default function CareerSection() {
         },
       ],
       thumbnail: "/images/company/gaudiolab.png",
+      logoClassName: "scale-125",
     },
     {
       id: "tmax",
@@ -58,6 +62,7 @@ export default function CareerSection() {
       period: "2020.02 - 2022.06",
       description: t("tmax.description"),
       thumbnail: "/images/company/tmax.png",
+      logoClassName: "scale-[1.9]",
       links: [{ title: "Homepage", href: "https://www.tmaxsoft.com/" }],
     },
     {
@@ -74,82 +79,116 @@ export default function CareerSection() {
         },
       ],
       thumbnail: "/images/company/carchap.png",
+      logoClassName: "scale-115",
     },
   ];
   return (
     <SectionLayout id="Career" title="Career" description={t("subtitle")}>
-      <ol className="relative m-0 list-none space-y-10 p-0 pl-6 sm:pl-8">
-        {/* 타임라인 세로선 */}
-        <span
-          aria-hidden="true"
-          className="absolute top-1 bottom-1 left-[5px] w-px bg-border sm:left-[7px]"
-        />
-        {careers.map((item) => (
-          <motion.li
-            key={item.name}
-            className="relative"
-            variants={itemVariants}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute top-[0.45rem] -left-6 size-2.5 rounded-full border-2 border-background bg-primary ring-1 ring-border sm:-left-8"
-            />
-            <div className="grid grid-cols-[72px_1fr] gap-4 sm:grid-cols-[96px_1fr] sm:gap-6">
-              <div className="flex size-18 items-center justify-center overflow-hidden rounded-lg border bg-white sm:size-24">
-                {item.thumbnail ? (
-                  <Image
-                    unoptimized
-                    priority
-                    src={item.thumbnail}
-                    alt={item.name}
-                    className="h-full w-full bg-white object-contain p-2"
-                    width={96}
-                    height={96}
+      <ol className="m-0 flex list-none flex-col p-0">
+        {careers.map((item, index) => {
+          const isCurrent = index === 0;
+          const isLast = index === careers.length - 1;
+          return (
+            <motion.li
+              key={item.id}
+              variants={itemVariants}
+              className="relative grid grid-cols-[20px_1fr] gap-x-4 sm:grid-cols-[24px_1fr] sm:gap-x-6"
+            >
+              {/* 타임라인 축: 세로선과 점을 같은 열 중앙에 고정 */}
+              <div className="relative flex justify-center">
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-1/2 h-7 w-px -translate-x-1/2 bg-border sm:h-8"
                   />
-                ) : (
-                  <div className="text-sm text-muted-foreground">No Image</div>
                 )}
-              </div>
-
-              <div className="min-w-0 space-y-1.5">
-                {item.period && (
-                  <p className="m-0 text-sm text-muted-foreground tabular-nums">
-                    {item.period}
-                  </p>
+                {!isLast && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-7 bottom-0 left-1/2 w-px -translate-x-1/2 bg-border sm:top-8"
+                  />
                 )}
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="m-0 text-xl font-semibold leading-tight">
-                    {item.name}
-                  </h3>
-                  {item.role && (
-                    <span className="text-sm text-muted-foreground">
-                      {Array.isArray(item.role)
-                        ? item.role.join(" · ")
-                        : item.role}
-                    </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "relative z-10 mt-7 size-2.5 shrink-0 -translate-y-1/2 rounded-full sm:mt-8",
+                    isCurrent
+                      ? "bg-primary ring-4 ring-primary/20 outline-2 outline-background"
+                      : "border-2 border-primary/70 bg-background ring-4 ring-background",
                   )}
-                </div>
-                <p className="m-0 text-sm leading-relaxed sm:text-base">
-                  {item.description}
-                </p>
+                />
+              </div>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {item.links?.map((l) => (
-                    <Button key={l.href} asChild variant="outline" size="sm">
-                      <Link href={l.href} target="_blank" rel="noreferrer">
-                        {l.title} <LinkIcon />
-                      </Link>
-                    </Button>
-                  ))}
-                  <CompanyDetailInfoDialog
-                    company={item.id}
-                    companyLabel={item.name}
-                  />
+              <div className={cn("min-w-0", !isLast && "pb-9 sm:pb-10")}>
+                <div className="grid grid-cols-[56px_1fr] items-start gap-4 sm:grid-cols-[64px_1fr] sm:gap-5">
+                  <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-[var(--shadow-card)] outline-1 -outline-offset-1 outline-black/10 dark:outline-white/15 sm:size-16">
+                    {item.thumbnail ? (
+                      <Image
+                        unoptimized
+                        priority
+                        src={item.thumbnail}
+                        alt={item.name}
+                        className={cn(
+                          "size-full object-contain",
+                          item.logoClassName,
+                        )}
+                        width={64}
+                        height={64}
+                      />
+                    ) : (
+                      <div className="text-xs text-muted-foreground">
+                        No Image
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex min-w-0 flex-col gap-1">
+                    {item.period && (
+                      <p className="m-0 text-xs font-medium leading-4 text-muted-foreground tabular-nums">
+                        {item.period}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h3 className="m-0 text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
+                        {item.name}
+                      </h3>
+                      {item.role && (
+                        <span className="text-sm font-medium text-muted-foreground">
+                          {Array.isArray(item.role)
+                            ? item.role.join(" · ")
+                            : item.role}
+                        </span>
+                      )}
+                    </div>
+                    <p className="m-0 mt-0.5 text-pretty text-sm leading-relaxed text-foreground/85">
+                      {item.description}
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {item.links?.map((l) => (
+                        <Button
+                          key={l.href}
+                          asChild
+                          variant="outline"
+                          size="xs"
+                        >
+                          <Link href={l.href} target="_blank" rel="noreferrer">
+                            {l.title}
+                            <ArrowUpRight className="text-muted-foreground" />
+                          </Link>
+                        </Button>
+                      ))}
+                      <CompanyDetailInfoDialog
+                        company={item.id}
+                        companyLabel={item.name}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.li>
-        ))}
+            </motion.li>
+          );
+        })}
       </ol>
     </SectionLayout>
   );

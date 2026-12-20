@@ -1,5 +1,6 @@
 "use client";
 
+import { Images } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -132,42 +133,47 @@ export default function CompanyDetailInfoDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="sm">Detail</Button>
+        <Button size="xs">
+          <Images />
+          Detail
+        </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-[calc(100%-2rem)] sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{companyLabel}</DialogTitle>
           <DialogDescription>{t("detail.description")}</DialogDescription>
         </DialogHeader>
-        <div className="w-full flex justify-center">
-          <Carousel>
-            <CarouselContent className="max-w-[70vw] sm:max-w-[400px]">
-              {targetCompanyDetailInfo?.map((item) => (
+        <div className="w-full px-10">
+          <Carousel className="w-full">
+            <CarouselContent>
+              {targetCompanyDetailInfo.map((item) => (
                 <CarouselItem key={item.src}>
-                  {item.src.endsWith(".mp4") ? (
-                    <video
-                      className="select-none object-contain w-full aspect-video"
-                      src={item.src}
-                      controls
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      width={400}
-                    />
-                  ) : (
-                    <Image
-                      className="select-none object-contain w-full "
-                      src={item.src}
-                      alt={item.alt}
-                      width={400}
-                      height={300}
-                    />
-                  )}
+                  <div className="overflow-hidden rounded-lg bg-muted/30 outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+                    {item.src.endsWith(".mp4") ? (
+                      <video
+                        className="aspect-video w-full select-none object-contain"
+                        src={item.src}
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        width={520}
+                      />
+                    ) : (
+                      <Image
+                        className="aspect-video w-full select-none object-contain"
+                        src={item.src}
+                        alt={item.alt}
+                        width={520}
+                        height={390}
+                      />
+                    )}
+                  </div>
 
                   {item.tag && (
-                    <div className="flex gap-1 mt-1 flex-wrap">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {item.tag.map((tag) => (
                         <Badge key={tag} variant="outline">
                           #{tag}
@@ -178,13 +184,15 @@ export default function CompanyDetailInfoDialog({
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
+            <CarouselPrevious className="-left-9" />
+            <CarouselNext className="-right-9" />
           </Carousel>
         </div>
         <DialogFooter>
           <DialogClose asChild>
-            <Button>Close</Button>
+            <Button variant="outline" size="sm">
+              Close
+            </Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

@@ -9,6 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -146,7 +147,7 @@ export default function AchievementsSection() {
           <AccordionContent className="px-6 pb-4 space-y-6">
             {awards.map((year) => (
               <div key={year.year} className="space-y-2">
-                <div className="text-sm font-semibold text-muted-foreground">
+                <div className="text-sm font-semibold text-muted-foreground tabular-nums">
                   {year.year}
                 </div>
                 <ul className="list-disc pl-4 space-y-2">
@@ -163,9 +164,11 @@ export default function AchievementsSection() {
                         </div>
                         {e.images && e.images.length > 0 && (
                           <Dialog>
-                            <DialogTrigger className="inline-flex items-center text-muted-foreground hover:text-foreground text-xs px-2 py-1 border rounded-md">
-                              <ImageIcon className="size-4" />
-                              <span className="ml-1">View</span>
+                            <DialogTrigger asChild>
+                              <Button variant="outline" size="xs">
+                                <ImageIcon />
+                                View
+                              </Button>
                             </DialogTrigger>
                             <DialogContent className="sm:max-w-[520px] ">
                               <DialogHeader>
@@ -240,9 +243,11 @@ export default function AchievementsSection() {
                     </div>
                     {c.images && c.images.length > 0 && (
                       <Dialog>
-                        <DialogTrigger className="inline-flex items-center text-muted-foreground hover:text-foreground text-xs px-2 py-1 border rounded-md">
-                          <ImageIcon className="size-4" />
-                          <span className="ml-1">View</span>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" size="xs">
+                            <ImageIcon />
+                            View
+                          </Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-[520px]">
                           <DialogHeader>
