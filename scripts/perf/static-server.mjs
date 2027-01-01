@@ -126,23 +126,10 @@ export async function startStaticServer(dir, port = 0) {
         res.writeHead(304, headers).end();
         return;
       }
-      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
-      if (range) {
-        const start = Number(range[1]);
-        const end = Math.min(
-          range[2] ? Number(range[2]) : Number.POSITIVE_INFINITY,
-          entry.body.length - 1,
-        );
-        headers["content-range"] = `bytes ${start}-${end}/${entry.body.length}`;
-        headers["content-length"] = end - start + 1;
-        res.writeHead(206, headers);
-        res.end(entry.body.subarray(start, end + 1));
-        return;
-      }
+      // 운영(Workers static assets)은 Range 요청에도 파일 전체를 200 으로 준다
       const useBr = entry.br && /\bbr\b/.test(req.headers["accept-encoding"]);
       const body = useBr ? entry.br : entry.body;
       if (useBr) headers["content-encoding"] = "br";
-      headers["accept-ranges"] = "bytes";
       headers["content-length"] = body.length;
       res.writeHead(found.status, headers);
       res.end(req.method === "HEAD" ? undefined : body);

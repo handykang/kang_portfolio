@@ -189,7 +189,7 @@ const suites = {
     const press = (selector) =>
       page.evaluate(async (sel) => {
         const el = [...document.querySelectorAll(sel)].at(-1);
-        el.scrollIntoView({ block: "center" });
+        el.scrollIntoView({ block: "center", behavior: "instant" });
         await new Promise((r) => setTimeout(r, 600));
         const start = performance.now();
         el.click();
@@ -197,13 +197,18 @@ const suites = {
         return performance.now() - start;
       }, selector);
 
+    await sleep(1500);
+    const idleBefore = await metrics(cdp);
+    await sleep(3000);
+    const idle = await metrics(cdp);
+
     const scrollBefore = await metrics(cdp);
     const frames = await page.evaluate(async () => {
       const gaps = [];
       let last = performance.now();
       const end = document.body.scrollHeight - innerHeight;
       for (let y = 0; y <= end; y += 60) {
-        scrollTo(0, y);
+        scrollTo({ top: y, behavior: "instant" });
         await new Promise(requestAnimationFrame);
         const now = performance.now();
         gaps.push(now - last);
@@ -237,6 +242,8 @@ const suites = {
       "상세 창 열기 ms": dialog,
       "목록 펼치기 ms": accordion,
       "테마 바꾸기 ms": theme,
+      "가만히 둘 때 1초당 메인 스레드 ms":
+        ((idle.TaskDuration - idleBefore.TaskDuration) * 1000) / 3,
       "스크롤 한 걸음 메인 스레드 ms": perStep("TaskDuration"),
       "스크롤 한 걸음 스크립트 ms": perStep("ScriptDuration"),
       "스크롤 중 25ms 넘은 프레임 %": (frames.slow / frames.steps) * 100,

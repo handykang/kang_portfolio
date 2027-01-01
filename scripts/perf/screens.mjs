@@ -24,7 +24,9 @@ const center = (page, selector) =>
   page
     .locator(selector)
     .first()
-    .evaluate((el) => el.scrollIntoView({ block: "start" }));
+    .evaluate((el) =>
+      el.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
 
 const shots = [
   ["01-home-desktop-light-ko", { size: DESKTOP }],
@@ -70,8 +72,7 @@ const shots = [
     "14-resume-menu-desktop",
     {
       size: DESKTOP,
-      run: (page) =>
-        page.locator(".fixed.bottom-2").getByRole("button").nth(1).click(),
+      run: (page) => page.locator("button:has(.lucide-file-user)").click(),
     },
   ],
   [
@@ -132,10 +133,13 @@ const take = async ([name, shot]) => {
       if (shot.full) {
         const height = await page.evaluate(() => document.body.scrollHeight);
         for (let y = 0; y < height; y += 400) {
-          await page.evaluate((top) => scrollTo(0, top), y);
+          await page.evaluate(
+            (top) => scrollTo({ top, behavior: "instant" }),
+            y,
+          );
           await page.waitForTimeout(50);
         }
-        await page.evaluate(() => scrollTo(0, 0));
+        await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
       }
       await page.waitForTimeout(1500);
     }

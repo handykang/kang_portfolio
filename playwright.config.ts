@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = Number(process.env.E2E_PORT ?? 4173);
+const PORT = Number(process.env.E2E_PORT ?? 4619);
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
 // 통계·광고·외부 사이트 요청이 실제로 나가지 않게 이 컴퓨터 밖 주소를 모두 막는다
 const offline = ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost"];
@@ -13,9 +13,10 @@ export default defineConfig({
   reporter: "list",
   use: { baseURL, locale: "ko-KR" },
   projects: [
+    { name: "unit", testMatch: /unit\/.*\.spec\.ts/ },
     {
       name: "chromium",
-      testIgnore: /mobile\.spec\.ts/,
+      testMatch: /e2e\/(?!mobile).*\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1440, height: 900 },
