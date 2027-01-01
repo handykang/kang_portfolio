@@ -46,10 +46,11 @@ function HeroHeader() {
         <h1 className="text-4xl font-bold tracking-tight text-balance lg:text-5xl">
           {t("title")}
         </h1>
+        {/* will-change: 계속 움직이는 이 줄만 다시 그리고 나머지 화면은 건드리지 않는다 */}
         <TextShimmer
           as="p"
           duration={3}
-          className="text-sm font-medium tracking-wide italic lg:text-base"
+          className="text-sm will-change-transform font-medium tracking-wide italic lg:text-base"
         >
           Building tools that make things handy.
         </TextShimmer>
