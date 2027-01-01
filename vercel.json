@@ -1,0 +1,467 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/ko/",
+      "permanent": true
+    },
+    {
+      "source": "/ko",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/ko/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/ko/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/en/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/en/",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/STU_Award.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/STU_Award.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/bestPaper2018.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/bestPaper2018.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/campusTownAward.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/campusTownAward.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/gyeonggiAward.jpeg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/gyeonggiAward.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/poster.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/poster.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/sejongBook2026.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/sejongBook2026.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/smartCitizenAward.jpeg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/smartCitizenAward.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/startupAward.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/startupAward.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/tmaxAward2021.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/tmaxAward2021.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/award/wooribangAward.jpeg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/award/wooribangAward.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/certificate/InformationEquipmentManagementTechnician.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/certificate/InformationEquipmentManagementTechnician.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/certificate/InformationProcessingEngineer.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/certificate/InformationProcessingEngineer.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/certificate/InformationProcessingIndustryEngineer.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/certificate/InformationProcessingIndustryEngineer.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/certificate/adsp.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/certificate/adsp.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/certificate/sqld.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/certificate/sqld.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/carchap-detail-1.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/carchap-detail-1.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/carchap-detail-2.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/carchap-detail-2.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/carchap.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/carchap.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/coupang-play.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/coupang-play.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-1.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-1.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-2.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-2.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-3.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-3.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-4.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-4.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-5.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-5.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab-detail-6.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab-detail-6.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/gaudiolab.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/gaudiolab.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/tmax-detail-1.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/tmax-detail-1.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/tmax-detail-2.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/tmax-detail-2.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/tmax-detail-3.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/tmax-detail-3.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/tmax-detail-4.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/tmax-detail-4.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/company/tmax-detail-5.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/company/tmax-detail-5.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/project/%EA%B7%B8%EB%A6%B0%EB%B9%88%EC%A6%88_31.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/project/travel-erp.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/project/%EB%9D%BC%EC%9A%B4%EB%93%9C%EC%9D%B8_%EC%95%B1.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/project/golf-lesson-platform.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/project/%EC%B6%9C%EA%B0%95%EC%9D%B4%EC%98%A4.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/project/chulgang25.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/project/%ED%8B%B0%EB%A7%A5%EC%8A%A4_%EC%9B%B9.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/project/dr-folio.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/images/project/%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4_%EC%9B%B9.gif",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/images/project/portfolio-site.mp4",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kang-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio.handykang.com/$1",
+      "permanent": true
+    }
+  ]
+}

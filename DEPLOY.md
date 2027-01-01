@@ -19,6 +19,10 @@
 - `www.handykang.com`: 당분간 포폴을 서빙 — **대시보드에서 별도 Custom Domain으로만** 추가 (설정 파일엔 없음 → 나중에 다른 곳으로 옮겨도 포폴 설정 무관). canonical은 portfolio 쪽을 가리킴.
 - `handykang.com`(apex) → `https://www.handykang.com` 301: 대시보드 Redirect Rule.
 
+- `kang-portfolio.vercel.app`: 예전 주소. `vercel.json` 이 이 호스트로 온 요청만 `https://portfolio.handykang.com` 의 같은 쪽으로 308 이동시킨다. `/`·`/ko` → `/ko/`, `/en` → `/en/`, 옮긴 이미지는 새 파일로 바로 간다. PR 미리보기 주소(`kang-portfolio-*.vercel.app`)는 그대로 열린다.
+  - `public/_redirects` 에 이미지 규칙을 더하면 `vercel.json` 에도 더한다. `tests/unit/old-host.spec.ts` 가 빠진 것을 잡는다.
+  - Next 의 `redirects` 에 두지 않은 이유: `/en/` 처럼 `/` 로 끝나는 주소가 `/en` 을 거쳐 두 번 이동한다.
+
 ## 배포 상태
 빌드 시 `/version.json` = `{ sha, builtAt }` (WORKERS_CI_COMMIT_SHA → CF_PAGES_COMMIT_SHA → VERCEL_GIT_COMMIT_SHA → git).
 
