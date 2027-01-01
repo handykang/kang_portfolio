@@ -42,3 +42,5 @@
 - 1–31번은 테스트로, 32번은 스크립트와 `/version.json` 으로 확인했다. 사라진 기능은 없다.
 - Chromium·휴대폰 58개, Firefox·WebKit 93개 통과. Firefox·WebKit 에서 빠진 3개는 시험 환경 차이다: 클립보드 권한 이름이 없음(2), Safari 는 기본 설정에서 Tab 으로 단추에 가지 않음(1).
 - 달라진 것: 이력서 메뉴는 링크 두 개짜리 목록이 됐고, 화면 녹화는 GIF 대신 멈추고 옮길 수 있는 영상이 됐다.
+
+움직임 효과 9개는 `tests/e2e/effects.spec.ts`, 움직임 코드가 늦거나 없을 때는 `tests/e2e/deferred.spec.ts` 에서 확인한다.
