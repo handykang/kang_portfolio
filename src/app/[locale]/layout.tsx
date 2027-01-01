@@ -1,35 +1,18 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next";
-import { Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
-import { BottomDock } from "@/components/bottom-dock";
-import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { Analytics } from "@/components/analytics";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
-import { ScrollToTop } from "@/components/scroll-to-top";
-import { buttonVariants } from "@/components/ui/button";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { routing } from "@/i18n/routing";
+import { buttonVariants } from "@/components/ui/button-variants";
+import { localePath, routing } from "@/i18n/routing";
 import { AppSidebar } from "@/shared/ui/app-sidebar";
+import { BottomDock } from "@/shared/ui/bottom-dock";
+import { LocaleSwitcher } from "@/shared/ui/locale-switcher";
+import { ScrollProgress } from "@/shared/ui/scroll-progress";
+import { pretendard } from "../font";
 import "../globals.css";
-
-const pretendard = localFont({
-  src: "../../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
-  variable: "--font-pretendard",
-  weight: "45 920",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
 
 export async function generateMetadata({
   params,
@@ -42,11 +25,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(siteUrl),
     alternates: {
-      // 정적 export는 / → /ko/ 리다이렉트라 /ko/ 가 정본
-      canonical:
-        locale === "ko" && !process.env.NEXT_PUBLIC_STATIC_EXPORT
-          ? "/"
-          : `/${locale}`,
+      canonical: localePath(locale as (typeof routing.locales)[number]),
     },
     title: t("title"),
     description: t("description"),
@@ -84,7 +63,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${pretendard.variable} ${geistMono.variable}`}
+      className={pretendard.variable}
       suppressHydrationWarning
     >
       <head>
@@ -105,43 +84,32 @@ export default async function LocaleLayout({
       <body>
         <ThemeProvider
           storageKey="handy-portfolio-theme"
-          attribute={"class"}
+          attribute="class"
+          // 저장된 값이 깨져 있어도 이 둘만 클래스로 쓴다
+          value={{ light: "light", dark: "dark" }}
           defaultTheme="system"
           disableTransitionOnChange
         >
-          <NextIntlClientProvider>
-            <SidebarProvider open>
-              <AppSidebar />
-              <main className="relative min-w-0 w-full overflow-x-clip">
-                <ScrollProgress />
-                <div className="fixed top-2 right-2 z-50 flex gap-2 ">
-                  <ThemeToggle
-                    variant="circle"
-                    start="top-right"
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "icon-sm",
-                    })}
-                    iconClassName="size-4"
-                  />
-                  <LocaleSwitcher />
-                </div>
-                <div className="min-w-0 max-w-full overflow-x-clip">
-                  {children}
-                </div>
-                <div className="fixed bottom-2 right-2 z-50 flex gap-2 items-end">
-                  <BottomDock />
-                  <ScrollToTop />
-                </div>
-              </main>
-            </SidebarProvider>
-          </NextIntlClientProvider>
+          <div className="flex min-h-svh">
+            <AppSidebar />
+            <main className="relative w-full min-w-0">
+              <ScrollProgress />
+              <div className="fixed top-2 right-2 z-50 flex gap-2">
+                <ThemeToggle
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "icon-sm",
+                  })}
+                />
+                <LocaleSwitcher />
+              </div>
+              {children}
+              <BottomDock />
+            </main>
+          </div>
         </ThemeProvider>
+        <Analytics />
       </body>
-      {process.env.NODE_ENV === "production" && (
-        <GoogleAnalytics gaId="G-Z0NK0NNHPV" />
-      )}
-      <Analytics />
     </html>
   );
 }

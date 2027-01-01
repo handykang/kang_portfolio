@@ -66,3 +66,13 @@ test("상세 창의 이미지를 손가락으로 밀어 넘긴다", async ({ pag
     dialog.locator('[data-slot="carousel-item"]').nth(1),
   ).toBeInViewport({ ratio: 0.9 });
 });
+
+test("커리어 회사 이름을 누르면 직책·팀·기간이 나온다", async ({ page }) => {
+  await openHome(page);
+  await page
+    .locator('[data-slot="hover-card-trigger"]', { hasText: /^티맥스$/ })
+    .tap();
+  await expect(
+    page.locator('[data-slot="hover-card-content"]:visible'),
+  ).toContainText("Research Engineer");
+});

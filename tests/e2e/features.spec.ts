@@ -282,11 +282,12 @@ test.describe("탐색", () => {
         page.locator(".fixed").getByRole("link", { name }),
       ).toHaveAttribute("href", href);
     for (const lang of ["KO", "EN"]) {
-      await page.locator(".fixed.bottom-2").getByRole("button").nth(1).click();
+      await page.getByRole("button", { name: "Resume" }).click();
       const popup = context.waitForEvent("page");
-      await page.getByRole("menuitem", { name: `CV-${lang}` }).click();
+      await page.getByRole("link", { name: `CV-${lang}` }).click();
       const opened = await popup;
       await opened.close();
+      await expect(page.getByRole("link", { name: `CV-${lang}` })).toBeHidden();
     }
   });
 });
@@ -356,6 +357,34 @@ test.describe("자세히 보기", () => {
       await expect(dialog).toBeHidden();
       await expect(detail.nth(index)).toBeFocused();
     }
+  });
+
+  test("영상: 멈추고, 이어 보고, 원하는 곳으로 옮긴다", async ({ page }) => {
+    await openHome(page);
+    await page
+      .locator("#Career")
+      .getByRole("button", { name: "Detail" })
+      .first()
+      .click();
+    const dialog = openDialog(page);
+    const video = dialog.locator("video").first();
+    const paused = () => video.evaluate((v: HTMLVideoElement) => v.paused);
+    await expect.poll(paused).toBe(false);
+    await video.hover();
+    await dialog.getByRole("button", { name: "Pause" }).first().click();
+    expect(await paused()).toBe(true);
+    const seek = dialog.getByRole("slider", { name: "Seek" }).first();
+    await seek.fill("50");
+    await expect
+      .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+      .toBeGreaterThan(20);
+    await seek.press("ArrowRight");
+    await page.waitForTimeout(400);
+    await expect(
+      dialog.getByRole("button", { name: "Previous slide" }),
+    ).toBeDisabled();
+    await dialog.getByRole("button", { name: "Play" }).first().click();
+    await expect.poll(paused).toBe(false);
   });
 
   test("회사: X, Close, 바깥 클릭으로 닫힌다", async ({ page }) => {

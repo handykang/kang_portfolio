@@ -1,10 +1,10 @@
 # Cloudflare 배포 (구조만 — 아직 배포 안 함)
 
 ## 방식: 정적 export + Workers static assets
-- 사용 현황: API 라우트 없음, SSR/ISR 없음, `next-intl` 미들웨어(로케일 라우팅)만 있음, `next/image`는 로컬 이미지뿐.
+- 사용 현황: API 라우트 없음, SSR/ISR 없음, `next-intl` 미들웨어(로케일 라우팅)만 있음, 이미지는 미리 줄여 둔 로컬 파일뿐.
 - → `output: "export"`로 충분. OpenNext는 런타임 Worker·번들 크기·호환성 부담만 늘어나서 제외.
-- 트레이드오프: export 모드에선 미들웨어가 꺼져 `/` → `/ko/` 는 `public/_redirects`(302)로 처리, 이미지 최적화 끔(`unoptimized`), 정본 URL은 `/ko/`, `/en/`.
-- Vercel 호환 유지: `pnpm build`(STATIC_EXPORT 미설정)는 기존과 동일 (미들웨어·이미지 최적화 그대로).
+- 트레이드오프: export 모드에선 미들웨어가 꺼져 `/` → `/ko/` 는 `public/_redirects`(302)로 처리, 캐시 기간은 `public/_headers`로 정함, 정본 URL은 `/ko/`, `/en/`.
+- Vercel 호환 유지: `pnpm build`(STATIC_EXPORT 미설정)는 기존과 동일 (미들웨어 그대로).
 
 ## 빌드 설정
 | 항목 | 값 |

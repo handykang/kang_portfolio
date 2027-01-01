@@ -5,7 +5,13 @@ export const LOCALES = ["ko", "en"] as const;
 /** 첫 화면을 열고 테마 버튼이 동작할 때까지(= 스크립트가 붙을 때까지) 기다린다. */
 export async function openHome(page: Page, path = "/ko/") {
   await page.goto(path);
-  await expect(themeToggle(page).locator("svg").first()).toBeVisible();
+  await expect
+    .poll(() =>
+      themeToggle(page).evaluate((button) =>
+        Object.keys(button).some((key) => key.startsWith("__react")),
+      ),
+    )
+    .toBe(true);
 }
 
 export const themeToggle = (page: Page) =>

@@ -1,97 +1,19 @@
-"use client";
+import type { ReactNode } from "react";
 
-import * as TooltipPrimitive from "@radix-ui/react-tooltip";
-import type * as React from "react";
-
-import { cn } from "@/lib/utils";
-
-function TooltipProvider({
-  delayDuration = 0,
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
-  return (
-    <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
-      delayDuration={delayDuration}
-      {...props}
-    />
-  );
-}
-
-function Tooltip({
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Root>) {
-  return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-    </TooltipProvider>
-  );
-}
-
-function TooltipTrigger({
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
-}
-
-function TooltipContent({
-  className,
-  sideOffset = 6,
-  hiddenArrow = false,
-  children,
-  ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content> & {
-  hiddenArrow?: boolean;
-}) {
-  return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
-        data-slot="tooltip-content"
-        sideOffset={sideOffset}
-        className={cn(
-          "bg-foreground text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md px-2.5 py-1 text-xs text-balance shadow-md",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        {!hiddenArrow && (
-          <TooltipPrimitive.Arrow className="bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%_-_2px)] rotate-45 rounded-[2px]" />
-        )}
-      </TooltipPrimitive.Content>
-    </TooltipPrimitive.Portal>
-  );
-}
-
-function SimpleTooltip({
-  alwaysOpen,
-  side,
-  align,
-  children,
+/** 이름표. 같은 글자가 이미 alt 나 aria-label 에 있어 화면 읽기에서는 뺀다. */
+export function Tooltip({
   content,
-  hiddenArrow,
+  children,
 }: {
-  alwaysOpen?: boolean;
-  side?: "top" | "bottom" | "left" | "right";
-  align?: "start" | "center" | "end";
-  children: React.ReactNode;
-  content: React.ReactNode;
-  hiddenArrow?: boolean;
+  content: string;
+  children: ReactNode;
 }) {
   return (
-    <Tooltip open={alwaysOpen}>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side={side} align={align} hiddenArrow={hiddenArrow}>
+    <span className="tooltip">
+      {children}
+      <span aria-hidden="true" data-slot="tooltip-content">
         {content}
-      </TooltipContent>
-    </Tooltip>
+      </span>
+    </span>
   );
 }
-
-export {
-  SimpleTooltip,
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-};

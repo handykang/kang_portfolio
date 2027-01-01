@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { openDialog, openHome } from "./helpers";
 
@@ -23,9 +24,13 @@ test("스크립트가 없어도 모든 구역의 내용이 보인다", async ({ 
     () =>
       [...document.querySelectorAll<HTMLElement>("main h2, main h3, main p")]
         .filter((el) => el.offsetParent)
+        // 접힌 목록의 내용은 아래에서 스크립트 없이 펼쳐 본다
+        .filter((el) => !el.closest("details:not([open])"))
         .filter((el) => !el.checkVisibility({ opacityProperty: true })).length,
   );
   expect(hidden).toBe(0);
+  await page.locator("summary", { hasText: "Lecture" }).click();
+  await expect(page.getByText("저자 직강")).toBeVisible();
   await context.close();
 });
 
@@ -125,4 +130,66 @@ test("마지막 장까지 넘긴 뒤에도 방향키로 되돌아갈 수 있다"
   await expect(next).toBeDisabled();
   await page.keyboard.press("ArrowLeft");
   await expect(next).toBeEnabled();
+});
+
+test("빌드한 날이 지나도 하이드레이션 오류가 나지 않는다", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && m.text().includes("React"))
+      errors.push(m.text());
+  });
+  await page.clock.setFixedTime(new Date(Date.now() + 400 * 86_400_000));
+  await openHome(page);
+  await page.waitForTimeout(500);
+  expect(errors).toEqual([]);
+});
+
+test("옮긴 이미지의 예전 주소가 새 파일로 이어진다", async ({ request }) => {
+  const rules = (await readFile("public/_redirects", "utf8"))
+    .split("\n")
+    .filter((line) => line.startsWith("/images/"))
+    .map((line) => line.split(" ")[0]);
+  expect(rules.length).toBeGreaterThan(30);
+  for (const path of rules)
+    expect((await request.get(path)).status(), path).toBe(200);
+});
+
+test("초점이 창 밖에 있어도 방향키로 넘긴다 (Safari 는 단추에 초점을 주지 않는다)", async ({
+  page,
+}) => {
+  await openHome(page);
+  await page
+    .locator("#Career")
+    .getByRole("button", { name: "Detail" })
+    .last()
+    .click();
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    openDialog(page).locator('[data-slot="carousel-item"]').nth(1),
+  ).toBeInViewport({ ratio: 0.9 });
+});
+
+test("상세 창이 열려 있어도 브라우저 단축키(Alt+화살표)는 막지 않는다", async ({
+  page,
+}) => {
+  await openHome(page);
+  await page
+    .locator("#Career")
+    .getByRole("button", { name: "Detail" })
+    .last()
+    .click();
+  const prevented = await page.evaluate(
+    () =>
+      !document.body.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: "ArrowRight",
+          altKey: true,
+          bubbles: true,
+          cancelable: true,
+        }),
+      ),
+  );
+  expect(prevented).toBe(false);
 });

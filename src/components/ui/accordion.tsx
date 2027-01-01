@@ -1,72 +1,42 @@
-"use client";
-
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { MinusIcon, PlusIcon } from "lucide-react";
-import type * as React from "react";
-
+import type { LucideIcon } from "lucide-react";
+import { Plus } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-function Accordion({
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
-  return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
-}
-
-function AccordionItem({
+export function AccordionItem({
+  icon: Icon,
+  title,
+  defaultOpen = false,
   className,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  children,
+}: {
+  icon: LucideIcon;
+  title: string;
+  defaultOpen?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <AccordionPrimitive.Item
+    <details
+      open={defaultOpen}
       data-slot="accordion-item"
-      className={cn(
-        "mt-3 overflow-hidden rounded-xl border border-border/80 bg-card shadow-[var(--shadow-card)] first:mt-0",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function AccordionTrigger({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
-  return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className={cn(
-          "group flex flex-1 cursor-pointer items-center justify-between gap-4 rounded-md px-4 py-4 text-left text-sm font-medium transition-colors outline-none hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <div className="relative size-4 shrink-0">
-          <PlusIcon className="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[state=open]:opacity-0" />
-          <MinusIcon className="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100" />
-        </div>
-      </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
-  );
-}
-
-function AccordionContent({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
-  return (
-    <AccordionPrimitive.Content
-      data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
-      {...props}
+      className="accordion group mt-3 overflow-hidden rounded-xl border border-border/80 bg-card shadow-[var(--shadow-card)] first:mt-0"
     >
-      <div className={cn("pt-0 pb-4", className)}>{children}</div>
-    </AccordionPrimitive.Content>
+      <summary
+        data-slot="accordion-trigger"
+        className="flex cursor-pointer list-none items-center gap-3 rounded-xl p-4 outline-none transition-colors hover:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset [&::-webkit-details-marker]:hidden"
+      >
+        <Icon className="size-4 text-muted-foreground" />
+        <h3 className="flex-1 text-base font-semibold">{title}</h3>
+        <span
+          aria-hidden="true"
+          className="relative size-4 text-muted-foreground"
+        >
+          <Plus className="absolute size-4 transition-[rotate,opacity] duration-200 group-open:rotate-90 group-open:opacity-0" />
+          <span className="absolute top-1/2 left-1/2 h-0.5 w-2.5 -translate-1/2 rounded-full bg-current opacity-0 transition-opacity duration-200 group-open:opacity-100" />
+        </span>
+      </summary>
+      <div className={cn("px-6 pb-4 text-sm", className)}>{children}</div>
+    </details>
   );
 }
-
-export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

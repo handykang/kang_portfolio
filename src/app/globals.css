@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -7,27 +6,16 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-pretendard), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
-  /* Custom text size */
-  --text-xxs: 0.625rem;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
-  --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -44,58 +32,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-100% - var(--gap, 1rem)));
-    }
-  }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(calc(-100% - var(--gap, 1rem)));
-    }
-  }
-  --animate-meteor: meteor 5s linear infinite;
-  @keyframes meteor {
-    0% {
-      transform: rotate(var(--angle)) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(var(--angle)) translateX(-500px);
-      opacity: 0;
-    }
-  }
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --color-border-strong: var(--border-strong);
-  --color-neon: var(--neon);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --color-glass-thin-bg: var(--glass-thin-bg);
-  --color-glass-strong-bg: var(--glass-strong-bg);
-  --color-glass-border: var(--glass-border);
-  --color-glass-bg: var(--glass-bg);
-  @keyframes shimmer {
-    from {
-      background-position: 200% 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
 }
 :root {
   --radius: 0.75rem;
@@ -113,31 +50,15 @@
   --muted-foreground: oklch(0.552 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.55 0.2 262);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.55 0.2 262);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
   --sidebar-accent: oklch(0.967 0.001 286.375);
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.623 0.214 259.815);
-  --border-strong: oklch(15% 0 0 / 0.12);
-  --neon: oklch(80% 0.22 145);
-  --success: oklch(70% 0.18 155);
-  --warning: oklch(78% 0.18 75);
-  --glass-bg: oklch(99% 0 0 / 0.55);
-  --glass-border: oklch(15% 0 0 / 0.08);
-  --glass-strong-bg: rgb(255 255 255 / 0.7);
-  --glass-thin-bg: rgb(255 255 255 / 0.45);
   --shadow-card:
     0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 1px -1px rgb(0 0 0 / 0.02);
   --shadow-card-hover:
@@ -159,31 +80,15 @@
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.488 0.243 264.376);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.72 0.17 262);
-  --sidebar-primary-foreground: oklch(0.379 0.146 265.522);
   --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.488 0.243 264.376);
-  --border-strong: rgb(255 255 255 / 0.1);
-  --neon: oklch(80% 0.22 145);
-  --success: oklch(70% 0.18 155);
-  --warning: oklch(78% 0.18 75);
-  --glass-bg: rgb(28 28 28 / 0.55);
-  --glass-border: rgb(255 255 255 / 0.08);
-  --glass-strong-bg: rgb(28 28 28 / 0.6);
-  --glass-thin-bg: rgb(21 21 21 / 0.45);
   --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.25);
   --shadow-card-hover: 0 6px 16px -4px rgb(0 0 0 / 0.45);
 }
@@ -192,57 +97,272 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    --sidebar-width: 16rem;
+    interpolate-size: allow-keywords;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   body {
     @apply bg-background text-foreground;
+    /* 한글이 낱말 중간에서 끊기지 않게 한다 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-::view-transition-old(.root),
-::view-transition-new(.root) {
+@layer components {
+  /* 화면에 70번 넘게 나와서 클래스 문자열 대신 여기에 한 번만 쓴다 */
+  .tooltip {
+    @apply relative inline-flex;
+  }
+  .tooltip > [data-slot="tooltip-content"] {
+    @apply pointer-events-none invisible absolute bottom-full left-1/2 z-50 mb-1.5 w-max -translate-x-1/2 translate-y-0.5 rounded-md bg-foreground px-2.5 py-1 text-xs text-background opacity-0 shadow-md transition-[opacity,translate,visibility] duration-150;
+  }
+  /* 단추가 연 메뉴가 떠 있으면 그 뒤에 비치지 않게 숨긴다 */
+  .tooltip:not(:has(+ :popover-open)):is(:hover, :has(:focus-visible))
+  > [data-slot="tooltip-content"] {
+    @apply visible translate-y-0 opacity-100;
+  }
+
+  .hover-card > [data-slot="hover-card-content"] {
+    @apply invisible -translate-y-1 opacity-0;
+    transition:
+      opacity 150ms 100ms,
+      translate 150ms 100ms,
+      visibility 150ms 100ms;
+
+    /* 글자와 카드 사이 틈을 지나가도 닫히지 않게 잇는다 */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -0.5rem 0 auto;
+      height: 0.5rem;
+    }
+  }
+  .hover-card:is(:hover, :has(:focus-visible))
+    > [data-slot="hover-card-content"] {
+    @apply visible translate-y-0 opacity-100;
+  }
+  @media (hover: none) {
+    .hover-card:focus-within > [data-slot="hover-card-content"] {
+      @apply visible translate-y-0 opacity-100;
+    }
+  }
+
+  /* popover 가 없는 브라우저(Safari 17 이전)에서 안 보이는 메뉴가 눌리지 않게 한다 */
+  @supports not selector(:popover-open) {
+    .popover {
+      display: none;
+    }
+  }
+
+  .dialog,
+  .popover {
+    opacity: 0;
+    transition:
+      opacity 180ms var(--ease-out),
+      scale 180ms var(--ease-out),
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+  .dialog {
+    scale: 0.97;
+  }
+  .dialog[open],
+  .popover:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  .dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    transition:
+      opacity 180ms,
+      overlay 180ms allow-discrete,
+      display 180ms allow-discrete;
+  }
+  .dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop,
+    .popover:popover-open {
+      opacity: 0;
+    }
+    .dialog[open] {
+      scale: 0.97;
+    }
+  }
+
+  .accordion::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 220ms var(--ease-out),
+      content-visibility 220ms allow-discrete;
+  }
+  .accordion[open]::details-content {
+    height: auto;
+  }
+
+  /* 같은 자리에 겹쳐 두고 하나만 보이게 바꾼다. 폭이 변하지 않는다. */
+  .swap {
+    display: inline-grid;
+    place-items: center;
+  }
+  .swap > * {
+    grid-area: 1 / 1;
+    opacity: 0;
+    scale: 0.6;
+    filter: blur(3px);
+    transition:
+      opacity 160ms,
+      scale 220ms var(--ease-out),
+      filter 160ms;
+  }
+  .swap > [data-shown="true"] {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+
+  .ticker-digits {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1ch;
+    word-break: break-all;
+    translate: 0 calc(var(--digit) * -1lh);
+    animation: ticker 1.2s var(--ease-out);
+  }
+
+  .text-shimmer {
+    color: transparent;
+    background:
+      linear-gradient(
+        110deg,
+        var(--muted-foreground) 30%,
+        var(--foreground) 50%,
+        var(--muted-foreground) 70%
+      )
+      100% 0 / 300% 100%;
+    background-clip: text;
+    animation: text-shimmer 1.6s ease-in-out 300ms;
+  }
+
+  .scroll-progress {
+    scale: 0 1;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      scale: none;
+      animation: scroll-progress linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes ticker {
+  from {
+    translate: 0 0;
+  }
+}
+
+@keyframes text-shimmer {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at 100% 0%);
+  }
+}
+
+/* 테마를 바꾸면 버튼이 있는 오른쪽 위에서 새 화면이 퍼진다 */
+/* biome-ignore lint/correctness/noUnknownTypeSelector: root 는 view transition 의 기본 이름이다 */
+::view-transition-old(root) {
   animation: none;
+}
+/* biome-ignore lint/correctness/noUnknownTypeSelector: root 는 view transition 의 기본 이름이다 */
+::view-transition-new(root) {
   mix-blend-mode: normal;
+  clip-path: circle(150% at 100% 0%);
+  animation: theme-reveal 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 읽은 만큼 차는 막대는 사용자가 움직이는 것이라 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.scroll-progress),
+  ::before,
+  ::after,
+  ::backdrop,
+  ::details-content {
+    /* biome-ignore lint/complexity/noImportantStyles: 모든 컴포넌트의 움직임을 한곳에서 끈다 */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: 모든 컴포넌트의 움직임을 한곳에서 끈다 */
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility video-seek {
+  appearance: none;
+  height: 2.25rem;
+  background: none;
+  cursor: pointer;
+  outline: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  &::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: white;
+  }
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+  }
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.4);
+  }
+  &:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.4);
+  }
 }
 
 @utility scrollbar-hide {
-  &::-webkit-scrollbar {
-    display: none;
-  }
   scrollbar-width: none;
-}
-
-@utility mask-radial-fade {
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-}
-
-@utility mask-b-fade {
-  mask-image: linear-gradient(to bottom, black 60%, transparent);
-}
-
-@utility glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    0 1px 0 0 rgb(255 255 255 / 0.06) inset,
-    0 24px 60px -24px rgb(0 0 0 / 0.45);
-}
-
-@utility glass-strong {
-  background: var(--glass-strong-bg);
-  backdrop-filter: blur(16px);
-}
-
-@utility glass-thin {
-  background: var(--glass-thin-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-}
-
-@utility press {
-  transition: transform 120ms var(--ease-out);
-  &:active {
-    transform: scale(0.97);
-  }
 }
