@@ -1,8 +1,9 @@
 import localFont from "next/font/local";
 
+// scripts/build-font.mjs 가 dev·build 전에 만든다
 export const pretendard = localFont({
-  src: "../../node_modules/pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
+  src: "./fonts/pretendard-subset.woff2",
   variable: "--font-pretendard",
-  weight: "45 920",
+  weight: "400 700",
   display: "swap",
 });
