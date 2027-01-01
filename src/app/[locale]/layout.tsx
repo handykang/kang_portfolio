@@ -4,9 +4,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@/components/analytics";
-import { ThemeToggle } from "@/components/motion/theme-toggle";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { localePath, routing } from "@/i18n/routing";
+import { ThemeToggle } from "@/shared/motion/effects";
 import { AppSidebar } from "@/shared/ui/app-sidebar";
 import { BottomDock } from "@/shared/ui/bottom-dock";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher";
@@ -96,6 +96,9 @@ export default async function LocaleLayout({
               <ScrollProgress />
               <div className="fixed top-2 right-2 z-50 flex gap-2">
                 <ThemeToggle
+                  variant="circle"
+                  start="top-right"
+                  iconClassName="size-4"
                   className={buttonVariants({
                     variant: "outline",
                     size: "icon-sm",

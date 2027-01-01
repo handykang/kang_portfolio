@@ -38,3 +38,6 @@ export const LIVE_VALUES = {
 };
 
 export type LiveKind = keyof typeof LIVE_VALUES;
+
+/** 번역문의 숫자 자리. `t("key", { days: LIVE_SLOT })` 처럼 넣는다. */
+export const LIVE_SLOT = "{n}";

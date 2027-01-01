@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Media } from "@/components/ui/media";
 import { cn } from "@/lib/utils";
+import { TiltCard } from "@/shared/motion/effects";
 import { PROJECTS, type Project } from "../model/projects";
 import { SectionLayout } from "./section-layout";
 import { StackIcons } from "./stack-icons";
@@ -19,7 +20,9 @@ export function ProjectSection() {
       <div className="@container">
         <div className="grid grid-cols-1 gap-3.5 @lg:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 @6xl:grid-cols-5">
           {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <TiltCard key={project.id} max={3} className="h-full rounded-xl">
+              <ProjectCard project={project} />
+            </TiltCard>
           ))}
         </div>
       </div>
@@ -42,7 +45,7 @@ function ProjectCard({ project }: { project: Project }) {
   const { title, description, philosophy, meta } = useProjectText(project.id);
 
   return (
-    <Card className="min-w-0 gap-0 overflow-hidden py-0 transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 hover:shadow-[var(--shadow-card-hover)]">
+    <Card className="h-full min-w-0 gap-0 overflow-hidden py-0 transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 hover:shadow-[var(--shadow-card-hover)]">
       <ProjectDialog project={project} />
       <div className="flex-1 px-3 pt-2.5 pb-2.5">
         <h3 className="truncate text-sm leading-snug font-semibold tracking-tight">

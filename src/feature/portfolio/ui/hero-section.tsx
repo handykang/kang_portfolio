@@ -2,15 +2,17 @@ import { ChevronRight, FileText, Rss } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Fragment } from "react";
 import { GithubLogo, LinkedinLogo } from "@/components/icons";
-import { CopyButton } from "@/components/motion/copy-button";
 import { TextShimmer } from "@/components/motion/text-shimmer";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { Card } from "@/components/ui/card";
 import { HoverCard } from "@/components/ui/hover-card";
+import { LIVE_SLOT, LIVE_VALUES } from "@/lib/dates";
 import { EMAIL, LINKS, resumeHref } from "@/shared/config/links";
-import { LIVE_SLOT, LiveText } from "@/shared/ui/live-text";
+import { CopyButton } from "@/shared/motion/effects";
+import { LiveWords } from "@/shared/motion/live-effects";
+import { LiveText } from "@/shared/ui/live-text";
 import { CAREERS } from "../model/careers";
 import { TECH_STACK } from "../model/tech-stack";
 import { HeroStats } from "./hero-stats";
@@ -44,7 +46,11 @@ function HeroHeader() {
         <h1 className="text-4xl font-bold tracking-tight text-balance lg:text-5xl">
           {t("title")}
         </h1>
-        <TextShimmer className="text-sm font-medium tracking-wide italic lg:text-base">
+        <TextShimmer
+          as="p"
+          duration={3}
+          className="text-sm font-medium tracking-wide italic lg:text-base"
+        >
           Building tools that make things handy.
         </TextShimmer>
         <p className="text-base font-medium text-balance text-foreground/80 lg:text-lg">
@@ -72,8 +78,9 @@ function HeroHeader() {
         </ButtonLink>
         <CopyButton
           value={EMAIL}
+          showLabel
           labels={{ copy: t("cta_email"), copied: t("cta_email_copied") }}
-          className={buttonVariants({ variant: "outline" })}
+          className="h-8 rounded-md px-2.5 text-foreground shadow-xs"
         />
       </div>
     </header>
@@ -197,12 +204,13 @@ function WorkingDays() {
           template={t("title", { years: LIVE_SLOT })}
         />
       </p>
-      <p className="mt-1 text-sm text-muted-foreground tabular-nums">
-        <LiveText
+      <div className="mt-1 text-sm text-muted-foreground">
+        <LiveWords
           kind="coupangPlayDays"
+          initial={LIVE_VALUES.coupangPlayDays(new Date())}
           template={t("workdays", { days: LIVE_SLOT })}
         />
-      </p>
+      </div>
     </LabeledSection>
   );
 }

@@ -2,10 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { HoverCard } from "@/components/ui/hover-card";
-import { careerYears } from "@/lib/dates";
+import { careerYears, LIVE_SLOT } from "@/lib/dates";
 import { LINKS } from "@/shared/config/links";
-import { LiveNumber } from "@/shared/ui/live-number";
-import { LIVE_SLOT, LiveText } from "@/shared/ui/live-text";
+import { LiveTicker } from "@/shared/motion/live-effects";
+import { LiveText } from "@/shared/ui/live-text";
 
 const YEARS_ITEMS = [0, 1, 2, 3] as const;
 
@@ -22,7 +22,7 @@ export function HeroStats() {
         href="#Career"
         label={t.rich("intro.stat_years", {
           years,
-          num: () => <LiveNumber kind="careerYears" initial={years} ticker />,
+          num: () => <LiveTicker kind="careerYears" initial={years} />,
         })}
         title={t("stats.years.title")}
         cta={t("stats.years.cta")}

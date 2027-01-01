@@ -1,62 +1,173 @@
 "use client";
 // beui.dev/micro-interactions/copy-button
 
-import { Check, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
+import {
+  AnimatePresence,
+  type HTMLMotionProps,
+  useReducedMotion,
+} from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
+import { TextMorph } from "@/components/motion/text-morph";
+import { EASE_OUT, SPRING_PRESS, SPRING_SWAP } from "@/lib/ease";
+import { useMessages } from "@/lib/i18n";
+import { useSound } from "@/lib/sound";
+import { copySound } from "@/lib/sounds/copy";
+import { cn } from "@/lib/utils";
 
-interface CopyButtonProps {
-  value: string;
-  labels: { copy: string; copied: string };
-  className: string;
-  /** 복사된 상태를 보여 주는 시간(ms) */
+export const copyButtonMessages = {
+  copy: "Copy",
+  copied: "Copied",
+};
+
+export type CopyButtonMessages = typeof copyButtonMessages;
+
+export interface CopyButtonProps
+  extends Omit<HTMLMotionProps<"button">, "children" | "value" | "onCopy"> {
+  /** Text to copy, or a function that returns it at click time. */
+  value: string | (() => string);
+  /** Called with the copied text after it reaches the clipboard. */
+  onCopy?: (value: string) => void;
+  /** How long the copied state holds, in milliseconds. */
   timeout?: number;
+  /** Show "Copy" / "Copied" next to the icon. */
+  showLabel?: boolean;
+  /** Override any built-in string, e.g. for translation. */
+  labels?: Partial<CopyButtonMessages>;
+  /** Play two quick ticks once the text is copied. Off by default; a `SoundProvider` can mute it app-wide. */
+  sound?: boolean;
 }
 
+const EXIT = { duration: 0.12, ease: EASE_OUT } as const;
+// Faces fade in fast so the swap never shows an empty slot.
+const FADE_IN = { duration: 0.12, ease: EASE_OUT } as const;
+// The check's stroke draws a beat after it starts to appear.
+const DRAW = { duration: 0.28, ease: EASE_OUT, delay: 0.06 } as const;
+
+// In from a little smaller and blurred, out the same way, so the change
+// reads as one gesture in both directions.
+const ICON_VARIANTS = {
+  enter: (reduce: boolean) => ({
+    opacity: 0,
+    scale: reduce ? 1 : 0.5,
+    filter: reduce ? "blur(0px)" : "blur(4px)",
+  }),
+  center: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  exit: (reduce: boolean) => ({
+    opacity: 0,
+    scale: reduce ? 1 : 0.5,
+    filter: reduce ? "blur(0px)" : "blur(4px)",
+    transition: EXIT,
+  }),
+};
+
+/**
+ * Copies text and confirms it: the button tints, the copy icon blurs away
+ * as a check scales in and draws its stroke, and with a label the word
+ * rolls to Copied while the pill resizes. It settles back after `timeout`.
+ */
 export function CopyButton({
   value,
-  labels,
-  className,
+  onCopy,
   timeout = 1600,
+  showLabel = false,
+  labels,
+  sound = false,
+  className,
+  onClick,
+  ...rest
 }: CopyButtonProps) {
+  const t = useMessages("CopyButton", copyButtonMessages, labels);
+  const reduce = Boolean(useReducedMotion());
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const play = useSound(copySound, { enabled: sound });
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      return;
-    }
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), timeout);
-  };
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <>
-      <button
+      <motion.button
         type="button"
-        onClick={copy}
-        data-copied={copied}
-        className={`group/copy ${className} data-[copied=true]:border-primary/30 data-[copied=true]:bg-primary/10 data-[copied=true]:text-primary`}
+        aria-label={showLabel ? undefined : t("copy")}
+        whileTap={reduce ? undefined : { scale: 0.95 }}
+        transition={SPRING_PRESS}
+        onClick={async (event) => {
+          onClick?.(event);
+          if (event.defaultPrevented) return;
+          const text = typeof value === "function" ? value() : value;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            return;
+          }
+          play();
+          setCopied(true);
+          onCopy?.(text);
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => setCopied(false), timeout);
+        }}
+        className={cn(
+          "inline-flex h-8 items-center rounded-full border px-2 text-sm font-medium transition-colors duration-200",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+          "disabled:pointer-events-none disabled:opacity-50",
+          copied
+            ? "border-primary/30 bg-primary/10 text-primary"
+            : "border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+          className,
+        )}
+        {...rest}
       >
-        <span aria-hidden="true" className="swap">
-          <Copy data-shown={!copied} />
-          <Check data-shown={copied} />
+        <span
+          aria-hidden="true"
+          className="relative inline-flex size-4 shrink-0 items-center justify-center"
+        >
+          <AnimatePresence initial={false} custom={reduce}>
+            <motion.span
+              key={copied ? "check" : "copy"}
+              custom={reduce}
+              variants={ICON_VARIANTS}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ ...SPRING_SWAP, opacity: FADE_IN }}
+              className="absolute inset-0 inline-flex items-center justify-center"
+            >
+              {copied ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-4"
+                >
+                  <motion.path
+                    d="M4.5 12.5l5 5L19.5 7"
+                    initial={{ pathLength: reduce ? 1 : 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={reduce ? { duration: 0 } : DRAW}
+                  />
+                </svg>
+              ) : (
+                <Copy className="size-4" />
+              )}
+            </motion.span>
+          </AnimatePresence>
         </span>
-        <span className="swap">
-          <span data-shown={!copied} aria-hidden={copied}>
-            {labels.copy}
+        {showLabel ? (
+          // Copy → Copied keeps "Cop" and springs the rest in letter by letter.
+          <span className="px-1.5">
+            <TextMorph>{copied ? t("copied") : t("copy")}</TextMorph>
           </span>
-          <span data-shown={copied} aria-hidden={!copied}>
-            {labels.copied}
-          </span>
-        </span>
-      </button>
-      {/* 버튼 밖에 두어 알림이 버튼 이름에 섞이지 않게 한다 */}
+        ) : null}
+      </motion.button>
+      {/* Outside the button, so the announcement never joins its name. */}
       <span aria-live="polite" className="sr-only">
-        {copied ? labels.copied : ""}
+        {copied ? t("copied") : ""}
       </span>
     </>
   );

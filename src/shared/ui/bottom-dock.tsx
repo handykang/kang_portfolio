@@ -4,8 +4,9 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { EMAIL, LINKS, resumeHref } from "@/shared/config/links";
+import { DockBar, ScrollToTop } from "@/shared/motion/effects";
+import { HomeButton } from "./home-button";
 import { PopoverLink } from "./popover-link";
-import { HomeButton, ScrollToTop } from "./scroll-to-top";
 
 const SOCIAL = [
   { label: "GitHub", href: LINKS.github, icon: GithubLogo },
@@ -18,9 +19,10 @@ const SOCIAL = [
   },
 ];
 
+// 누르는 자리는 보이는 단추보다 넓게 독 아이콘 한 칸을 채운다
 const ICON_BUTTON = cn(
   buttonVariants({ variant: "ghost", size: "icon-sm" }),
-  "size-10 rounded-full",
+  "relative after:absolute after:-inset-1",
 );
 
 const MENU_ITEM =
@@ -32,37 +34,35 @@ export function BottomDock() {
       <ScrollToTop
         className={cn(
           buttonVariants({ variant: "outline", size: "icon-sm" }),
-          "size-9 rounded-full dark:bg-background",
+          "mr-2 size-9 animate-bounce dark:bg-background",
         )}
       />
-      <div className="flex h-14 items-center gap-1 rounded-2xl border bg-background/80 px-1.5 shadow-lg shadow-black/5 backdrop-blur-md">
-        <Tooltip content="Home">
-          <HomeButton className={ICON_BUTTON} />
-        </Tooltip>
-        <Divider />
-        {SOCIAL.map(({ label, tooltip = label, href, icon: Icon }) => (
-          <Tooltip key={label} content={tooltip}>
-            <a
-              href={href}
-              aria-label={label}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={ICON_BUTTON}
-            >
-              <Icon className="size-5" />
-            </a>
-          </Tooltip>
-        ))}
-        <Divider />
-        <ResumeMenu />
-      </div>
+      <DockBar
+        groups={[
+          [
+            <Tooltip key="home" content="Home">
+              <HomeButton className={ICON_BUTTON} />
+            </Tooltip>,
+          ],
+          SOCIAL.map(({ label, tooltip = label, href, icon: Icon }) => (
+            <Tooltip key={label} content={tooltip}>
+              <a
+                href={href}
+                aria-label={label}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={ICON_BUTTON}
+              >
+                <Icon className="size-5" />
+              </a>
+            </Tooltip>
+          )),
+          [<ResumeMenu key="resume" />],
+        ]}
+      />
     </div>
   );
 }
-
-const Divider = () => (
-  <span aria-hidden="true" className="mx-0.5 h-6 w-px bg-border" />
-);
 
 function ResumeMenu() {
   return (

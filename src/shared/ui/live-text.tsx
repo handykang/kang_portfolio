@@ -1,8 +1,5 @@
-import { LIVE_VALUES, type LiveKind } from "@/lib/dates";
+import { LIVE_SLOT, LIVE_VALUES, type LiveKind } from "@/lib/dates";
 import { LiveNumber } from "./live-number";
-
-/** 번역문의 숫자 자리. `t("key", { days: LIVE_SLOT })` 처럼 넣는다. */
-export const LIVE_SLOT = "{n}";
 
 /** 오늘 날짜로 세는 숫자가 든 문장 */
 export function LiveText({

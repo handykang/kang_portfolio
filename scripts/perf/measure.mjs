@@ -82,12 +82,22 @@ async function openPage(browser, profile, context) {
     watch("longtask", (e) => {
       window.__perf.long += Math.max(0, e.duration - 50);
     });
-    // 테마 버튼 아이콘은 스크립트가 붙은 뒤에 그려진다 = 누를 수 있게 된 시각
+    // React 가 붙은 시각이 아니라 단추의 동작이 연결된 시각을 잰다.
+    // 늦게 받는 컴포넌트는 그 전까지 누른 것을 기억만 하기 때문이다.
+    const works = (selector) => {
+      const button = document.querySelector(selector);
+      const key = Object.keys(button ?? {}).find((k) =>
+        k.startsWith("__reactProps"),
+      );
+      return key && typeof button[key].onClick === "function";
+    };
     const ready = () => {
-      const button = document.querySelector('button[aria-label^="Switch to"]');
-      if (button && Object.keys(button).some((k) => k.startsWith("__react")))
-        window.__perf.interactive = performance.now();
-      else requestAnimationFrame(ready);
+      const perf = window.__perf;
+      if (works("[data-slot='dialog-trigger']"))
+        perf.dialogReady ??= performance.now();
+      if (works('button[aria-label^="Switch to"]'))
+        perf.interactive ??= performance.now();
+      if (!perf.interactive || !perf.dialogReady) requestAnimationFrame(ready);
     };
     requestAnimationFrame(ready);
   });
@@ -104,7 +114,9 @@ const metrics = async (cdp) =>
 
 async function gotoAndSettle(page, url) {
   await page.goto(`${url}/ko/`, { waitUntil: "load", timeout: 60_000 });
-  await page.waitForFunction(() => window.__perf.interactive);
+  await page.waitForFunction(
+    () => window.__perf.interactive && window.__perf.dialogReady,
+  );
   await page.evaluate(() => document.fonts.ready);
   await sleep(700);
 }
@@ -114,6 +126,7 @@ const readLoad = (page) =>
     fcp: performance.getEntriesByName("first-contentful-paint")[0].startTime,
     lcp: window.__perf.lcp,
     interactive: window.__perf.interactive,
+    dialogReady: window.__perf.dialogReady,
     // 한글 글꼴까지 받아 화면이 최종 모습이 되는 시각
     fontReady: Math.max(
       0,
@@ -135,7 +148,8 @@ async function loadOnce(browser, url, profile, prefix) {
   const result = {
     "FCP ms": load.fcp,
     "LCP ms": load.lcp,
-    "누를 수 있게 되는 시각 ms": load.interactive,
+    "상세 창을 누를 수 있게 되는 시각 ms": load.dialogReady,
+    "테마를 누를 수 있게 되는 시각 ms": load.interactive,
     "글꼴까지 완성되는 시각 ms": load.fontReady,
     "TBT ms": load.tbt,
     CLS: load.cls,
@@ -173,7 +187,8 @@ const suites = {
     return {
       "재방문 FCP ms": load.fcp,
       "재방문 LCP ms": load.lcp,
-      "재방문 누를 수 있게 되는 시각 ms": load.interactive,
+      "재방문 상세 창을 누를 수 있게 되는 시각 ms": load.dialogReady,
+      "재방문 테마를 누를 수 있게 되는 시각 ms": load.interactive,
       "재방문 글꼴까지 완성되는 시각 ms": load.fontReady,
       "재방문 전송량 KB": bytes.total / 1024,
     };

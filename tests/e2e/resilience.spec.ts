@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Request, test } from "@playwright/test";
 import { accordionTrigger, openDialog, openHome } from "./helpers";
 
 test.describe("예외", () => {
@@ -115,18 +115,26 @@ test.describe("반복", () => {
   });
 });
 
-test("처음 받는 스크립트와 글꼴이 정한 크기를 넘지 않는다", async ({
+test("처음 받는 스크립트와 글꼴, 나중에 받는 움직임 코드가 정한 크기를 넘지 않는다", async ({
   page,
 }) => {
-  const sizes = { script: 0, font: 0 };
-  page.on("requestfinished", async (request) => {
-    const type = request.resourceType();
-    if (type !== "script" && type !== "font") return;
-    sizes[type] += (await request.sizes()).responseBodySize / 1024;
-  });
+  const requests: Request[] = [];
+  page.on("requestfinished", (request) => requests.push(request));
   await openHome(page);
   await page.waitForLoadState("networkidle");
-  expect(sizes.script).toBeGreaterThan(0);
-  expect(sizes.script).toBeLessThan(140);
+  const html = await (await page.request.get("/ko/")).text();
+  const sizes = { first: 0, motion: 0, font: 0 };
+  for (const request of requests) {
+    const type = request.resourceType();
+    if (type !== "script" && type !== "font") continue;
+    const size = (await request.sizes()).responseBodySize / 1024;
+    const isFirst = html.includes(new URL(request.url()).pathname);
+    sizes[type === "font" ? "font" : isFirst ? "first" : "motion"] += size;
+  }
+  expect(sizes.first).toBeGreaterThan(0);
+  expect(sizes.first).toBeLessThan(140);
+  expect(sizes.motion).toBeGreaterThan(0);
+  expect(sizes.motion).toBeLessThan(80);
+  expect(sizes.font).toBeGreaterThan(0);
   expect(sizes.font).toBeLessThan(110);
 });
