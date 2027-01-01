@@ -10,6 +10,8 @@
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "ci:lint": "biome ci --reporter=github .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
     "prepare": "husky",
     "prebuild": "node scripts/write-version.mjs public",
     "build:cf": "node scripts/write-version.mjs public && STATIC_EXPORT=1 next build",
@@ -51,6 +53,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.3",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
