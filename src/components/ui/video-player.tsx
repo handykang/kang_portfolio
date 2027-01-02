@@ -28,17 +28,37 @@ export function VideoPlayer({
   const videoRef = useRef<HTMLVideoElement>(null);
   const seekRef = useRef<HTMLInputElement>(null);
   const [playing, setPlaying] = useState(false);
+  // 파일이 오면 브라우저가 재생 상태를 지우므로 마지막으로 시킨 것을 따로 남긴다
+  const wantsPlay = useRef(false);
 
   // 재생이 막힌 환경에서는 첫 장면과 재생 버튼이 그대로 남는다
-  const play = () => videoRef.current?.play().catch(() => undefined);
-  const pause = () => videoRef.current?.pause();
+  const play = () => {
+    wantsPlay.current = true;
+    videoRef.current?.play().catch(() => undefined);
+  };
+  const pause = () => {
+    wantsPlay.current = false;
+    videoRef.current?.pause();
+  };
+  // 길이는 파일이 와야 알 수 있다. 그 전에 옮긴 자리는 막대에 남아 있다.
+  const seek = () => {
+    const video = videoRef.current;
+    if (video?.duration && seekRef.current)
+      video.currentTime =
+        (Number(seekRef.current.value) / 100) * video.duration;
+  };
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: 파일이 오거나, 보이고 가려질 때만 바꾼다
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 보이고 가려질 때만 바꾼다
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (active && !still) play();
     else pause();
-  }, [active, url]);
+  }, [active]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 파일이 왔을 때만 이어서 재생한다
+  useEffect(() => {
+    if (url && wantsPlay.current) play();
+  }, [url]);
 
   return (
     <div
@@ -55,6 +75,7 @@ export function VideoPlayer({
         onClick={playing ? pause : play}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
+        onLoadedMetadata={seek}
         // 초당 몇 번씩 바뀌는 값이라 다시 그리지 않고 막대만 옮긴다
         onTimeUpdate={({ currentTarget: { currentTime, duration } }) => {
           if (seekRef.current && duration)
@@ -82,12 +103,7 @@ export function VideoPlayer({
           max={100}
           step="any"
           defaultValue={0}
-          onChange={({ currentTarget }) => {
-            const video = videoRef.current;
-            if (video?.duration)
-              video.currentTime =
-                (Number(currentTarget.value) / 100) * video.duration;
-          }}
+          onChange={seek}
           className="video-seek min-w-0 flex-1"
         />
         <button
