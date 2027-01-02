@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  AnimatePresence,
-  animate,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { AnimatePresence, animate, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useLayoutEffect, useRef, useState } from "react";
 import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from "@/lib/ease";
 import { cn } from "@/lib/utils";

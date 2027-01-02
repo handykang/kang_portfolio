@@ -1,7 +1,8 @@
 "use client";
 // beui.dev/components/motion/number/ticker
 
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EASE_OUT } from "@/lib/ease";
 import { useLocale } from "@/lib/i18n";

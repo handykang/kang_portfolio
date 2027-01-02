@@ -4,11 +4,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { MotionProps } from "motion/react";
 import {
   type MotionValue,
-  motion,
   useMotionValue,
   useSpring,
   useTransform,
 } from "motion/react";
+import * as motion from "motion/react-m";
 import React, { type PropsWithChildren, useRef } from "react";
 
 import { cn } from "@/lib/utils";

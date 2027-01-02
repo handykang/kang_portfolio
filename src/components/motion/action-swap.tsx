@@ -3,10 +3,10 @@
 import {
   AnimatePresence,
   type HTMLMotionProps,
-  motion,
   useReducedMotion,
   type Variants,
 } from "motion/react";
+import * as motion from "motion/react-m";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { EASE_OUT, SPRING_LAYOUT, SPRING_PRESS, SPRING_SWAP } from "@/lib/ease";

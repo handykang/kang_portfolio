@@ -5,9 +5,9 @@ import { Copy } from "lucide-react";
 import {
   AnimatePresence,
   type HTMLMotionProps,
-  motion,
   useReducedMotion,
 } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { TextMorph } from "@/components/motion/text-morph";
 import { EASE_OUT, SPRING_PRESS, SPRING_SWAP } from "@/lib/ease";

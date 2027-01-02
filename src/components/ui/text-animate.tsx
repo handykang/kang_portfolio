@@ -1,12 +1,8 @@
 "use client";
 
 import type { TargetAndTransition, Transition } from "motion/react";
-import {
-  AnimatePresence,
-  type MotionProps,
-  motion,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, type MotionProps, type Variants } from "motion/react";
+import * as motion from "motion/react-m";
 import { memo } from "react";
 
 import { cn } from "@/lib/utils";

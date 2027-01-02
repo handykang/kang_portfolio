@@ -1,7 +1,8 @@
 "use client";
 // beui.dev/components/motion/scroll-animation/scroll-reveal
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import { type ReactNode, type RefObject, useRef } from "react";
 
 import { EASE_OUT } from "@/lib/ease";

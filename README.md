@@ -43,7 +43,21 @@
 
 
 ## Stack
-* Next.15, React 19, Tailwind 4, Shadcn-ui, Vercel
+* Next.js 15(정적 export), React 19, Tailwind 4, next-intl, Cloudflare Workers
+
+## 개발
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build:cf   # 운영과 같은 정적 빌드 → out/
+pnpm test       # out/ 을 띄워 단위·e2e·회귀 테스트 (처음 한 번 pnpm exec playwright install chromium)
+```
+
+* 내용은 서버 컴포넌트로 그리고, 상태가 필요한 부분만 `"use client"` 로 둔다.
+* 문구는 `public/i18n/messages`, 이미지·링크·기간 같은 데이터는 `src/feature/portfolio/model` 에 있다.
+* 글꼴은 `scripts/build-font.mjs` 가 dev·build 전에 쓰는 글자만 골라 만든다. 새 글자를 쓰면 개발 서버를 다시 켠다.
+* 성능 측정 방법과 기록은 [docs/refactor-2027-01](./docs/refactor-2027-01/README.md) 에 있다.
 
 <!-- LICENSE -->
 ## License

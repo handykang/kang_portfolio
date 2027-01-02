@@ -19,6 +19,8 @@ function getLastUpdated(): string {
 }
 
 const nextConfig: NextConfig = {
+  // 스타일을 HTML 에 넣어 첫 화면까지의 왕복을 한 번 줄인다 (docs/refactor-2027-01 에 측정값)
+  experimental: { inlineCss: true },
   env: {
     NEXT_PUBLIC_LAST_UPDATED: getLastUpdated(),
     NEXT_PUBLIC_STATIC_EXPORT: isStaticExport ? "1" : "",
@@ -29,7 +31,6 @@ const nextConfig: NextConfig = {
     ? {
         output: "export",
         trailingSlash: true,
-        images: { unoptimized: true },
       }
     : {}),
 };

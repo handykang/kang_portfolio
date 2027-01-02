@@ -5,6 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { type ComponentPropsWithoutRef, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { ActionSwapIcon } from "@/components/motion/action-swap";
 import { EASE_OUT_CSS } from "@/lib/ease";
 import { useMessages } from "@/lib/i18n";
@@ -158,10 +159,14 @@ export function useThemeToggle({
   const isDark = mounted && resolvedTheme === "dark";
 
   const toggle = () => {
-    const next = isDark ? "light" : "dark";
+    // 전환은 조금 뒤에 실행된다. 연달아 눌러도 맞게 그때의 화면을 보고 뒤집는다.
+    const apply = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      flushSync(() => setTheme(dark ? "light" : "dark"));
+    };
 
     if (reduce || !("startViewTransition" in document)) {
-      setTheme(next);
+      apply();
       return;
     }
 
@@ -180,10 +185,15 @@ export function useThemeToggle({
 
     const vt = (
       document as Document & {
-        startViewTransition(cb: () => void): { finished: Promise<void> };
+        startViewTransition(cb: () => void): {
+          ready: Promise<void>;
+          finished: Promise<void>;
+        };
       }
-    ).startViewTransition(() => setTheme(next));
+    ).startViewTransition(apply);
 
+    // 연달아 누르면 앞의 전환이 건너뛰어지며 거절된다. 테마는 그래도 바뀐다.
+    vt.ready.catch(() => undefined);
     vt.finished.finally(() => {
       delete root.dataset.beuiVt;
     });
@@ -224,7 +234,11 @@ export function ThemeToggle({
           )}
         </ActionSwapIcon>
       ) : (
-        <span className={iconClassName} aria-hidden="true" />
+        // 서버는 테마를 모른다. 붙기 전에도 아이콘이 보이게 CSS 가 고른다.
+        <span className={iconClassName} aria-hidden="true">
+          <Sun className={cn(iconClassName, "hidden dark:block")} />
+          <Moon className={cn(iconClassName, "dark:hidden")} />
+        </span>
       )}
     </button>
   );
